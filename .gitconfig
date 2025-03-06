@@ -1,6 +1,6 @@
 [user]
-	name = 
-	email = 
+	name = kensusai
+	email = tdutnrij@gmail.com
 [color]
 	ui = auto
 	status = auto
@@ -46,8 +46,11 @@
   rho = !git rh origin/`git cb`
 	sp = stash pop
 	ss = stash save
+	ssu = stash save -u
 	sl = stash list
 	sa = stash apply
 	# git vacuum developのように使う
 	# (developにcheckoutして、ローカルのマージ済みブランチを削除する。リモートで削除されているブランチも削除する。)
 	vacuum = "!f () { git checkout $1; git branch --merged|egrep -v '\\*|develop|master'|xargs git branch -d; git fetch --prune; };f"
+[pull]
+	ff = only
