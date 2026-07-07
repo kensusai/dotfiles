@@ -6,6 +6,8 @@ alias vi="nvim"
 alias vim="nvim"
 alias view="nvim -R"
 
+alias claude-yoro="claude --dangerously-skip-permissions"
+
 # setopt
 setopt nonomatch
 
