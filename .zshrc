@@ -1,3 +1,18 @@
+# PATH
+export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:/opt/homebrew/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
 # alias
 alias ls='ls -FG'
 alias ll='ls -laFG'
@@ -26,10 +41,6 @@ export HISTFILE=~/.zsh_history  # 履歴をメモリだけでなく、ファイ�
 export HISTSIZE=10000  # メモリに保存する履歴サイズ
 export SAVEHIST=10000  # ファイルに保存する履歴サイズ
 
-# eval
-# eval "$(pyenv init --path)"
-eval "$(starship init zsh)"
-
 
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
@@ -54,18 +65,23 @@ zinit light-mode for \
 
 ### End of Zinit's installer chunk
 
+# plugins
+zinit light zsh-users/zsh-completions  # 補完定義の追加
 
-export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+autoload -Uz compinit && compinit
 
-# pnpm
-export PNPM_HOME="/Users/saitoukensuke/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:/opt/homebrew/bin:$PATH"
+zinit light zsh-users/zsh-autosuggestions  # 履歴からグレー表示で入力候補を提案 (→で確定)
+zinit light zsh-users/zsh-syntax-highlighting  # コマンドラインの色付け (最後にロードする)
+
+# fzf (Ctrl-R: 履歴のファジー検索, Ctrl-T: ファイル検索)
+for _fzf in /opt/homebrew/opt/fzf /usr/local/opt/fzf; do
+    if [[ -d $_fzf/shell ]]; then
+        source "$_fzf/shell/key-bindings.zsh"
+        source "$_fzf/shell/completion.zsh"
+        break
+    fi
+done
+unset _fzf
+
+# prompt
+eval "$(starship init zsh)"
