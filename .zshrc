@@ -27,7 +27,7 @@ export HISTSIZE=10000  # メモリに保存する履歴サイズ
 export SAVEHIST=10000  # ファイルに保存する履歴サイズ
 
 # eval
-eval "$(pyenv init --path)"
+# eval "$(pyenv init --path)"
 eval "$(starship init zsh)"
 
 
@@ -54,3 +54,18 @@ zinit light-mode for \
 
 ### End of Zinit's installer chunk
 
+
+export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="/Users/saitoukensuke/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:/opt/homebrew/bin:$PATH"
