@@ -24,6 +24,8 @@
 	default = current
 [pull]
 	ff = only
+[credential]
+	helper = osxkeychain
 [fetch]
 	# fetchのたびにリモートで消えたブランチの追跡refを掃除する
 	prune = true
