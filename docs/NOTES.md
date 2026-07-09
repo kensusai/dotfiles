@@ -1,0 +1,63 @@
+# NOTES — 詳細メモ・チートシート
+
+## install.sh の動作
+
+- リポジトリ直下のドットファイル(`.zshrc` など)を `~/` にシンボリックリンクする
+- `.config/` 以下は **ファイル単位** でリンクする(`~/.config` は他ツールと共有のため、ディレクトリごと置き換えない)
+- `claude/` 以下は `~/.claude/` にファイル単位でリンクする(`~/.claude` には履歴などの公開できないファイルもあるため、公開してよいものだけを管理)
+- リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
+- 何度実行しても安全(冪等)
+
+## 使っているツール
+
+| ツール | 置き換え対象 | メモ |
+|---|---|---|
+| [mise](https://mise.jdx.dev) | nvm / pyenv / jenv | node・python・java のバージョン管理。プロジェクトの `.tool-versions` や `.nvmrc` も自動で読む |
+| [starship](https://starship.rs) | プロンプト | |
+| [eza](https://github.com/eza-community/eza) | `ls` | `ll` で Git 状態列付き、`lt` でツリー表示 |
+| [bat](https://github.com/sharkdp/bat) | `cat` | シンタックスハイライト付き |
+| [fd](https://github.com/sharkdp/fd) | `find` | gitignore を自動で尊重 |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep -r` | `rg <pattern>` |
+| [fzf](https://github.com/junegunn/fzf) | — | ファジー検索。下記キーバインド参照 |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` | 訪問履歴から `z <キーワード>` でジャンプ |
+| [atuin](https://atuin.sh) | Ctrl-R 履歴検索 | 履歴を SQLite に保存。↑キーの挙動は変えていない |
+| [delta](https://github.com/dandavison/delta) | git の diff 表示 | `git diff` / `git log -p` が見やすくなる |
+| [lazygit](https://github.com/jesseduffield/lazygit) | — | git 操作の TUI |
+
+## キーバインド(シェル)
+
+| キー | 動作 |
+|---|---|
+| `Ctrl-R` | atuin で履歴検索 |
+| `Ctrl-T` | fzf でカレント以下のファイルを検索してパス挿入 |
+| `Esc-C` (`Alt-C`) | fzf でディレクトリを選んで移動 |
+| `→` | zsh-autosuggestions の候補(グレー表示)を確定 |
+
+## git エイリアス(主なもの)
+
+| エイリアス | 実体 | メモ |
+|---|---|---|
+| `git s` / `git b` | `status` / `branch` | ブランチは更新日時順に並ぶ |
+| `git sw` / `git swc` | `switch` / `switch -c` | |
+| `git ci` / `git cia` / `git cian` | `commit` / `--amend` / `--amend --no-edit` | |
+| `git p` | `push` | `push.autoSetupRemote` で初回 push も `-u` 不要 |
+| `git pf` | `push --force-with-lease --force-if-includes` | 未取り込みのリモートコミットがあると拒否される安全な force push |
+| `git rho` | `reset --hard @{upstream}` | カレントブランチをリモートの状態に合わせる |
+| `git vacuum` | — | リモートで削除済み(squash merge 含む)のローカルブランチを一括削除 |
+| `git logg` / `git logall` | グラフ表示の log | `logall` は全ブランチ |
+
+## Neovim
+
+- `init.lua` + [lazy.nvim](https://github.com/folke/lazy.nvim)。初回起動時にプラグインが自動インストールされる
+- プラグイン: vim-horizon / NERDTree / fzf / coc.nvim / fugitive / commentary / gitgutter
+
+## 日常の運用
+
+- **設定を変えたいとき**: ホーム直下はシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
+- **brew で何か入れたとき**: `brew bundle dump --global --force` で `.Brewfile` に反映して commit する
+- **ランタイムのバージョンを変えたいとき**: `mise use -g node@24` のように実行すると `.config/mise/config.toml` が書き換わるので commit する
+- **CI**: push すると GitHub Actions で shellcheck と、macOS ランナー上での `install.sh` 実行テスト(リンク検証・冪等性)が走る
+
+## 方針メモ
+
+- dotfiles マネージャー(chezmoi など)は、マシンが1台のうちはシンボリックリンク方式で十分という判断で見送り。2台目が増えたら [chezmoi](https://www.chezmoi.io) への移行を検討する
