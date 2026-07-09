@@ -68,8 +68,8 @@
 	logall = !git logg --all
 	p = push
 	# ローカルrefとリモートrefを比較し、ローカルが最新か判定。最新でなければpushが失敗してくれる
-	pf = push --force-with-lease origin HEAD
-	pff = push --force-with-lease --force-if-includes origin HEAD
+	# --force-if-includes: fetch済みでも未取り込みのリモートコミットがあればpushを拒否する
+	pf = push --force-with-lease --force-if-includes origin HEAD
 	ru = remote update
 	sp = stash pop
 	ss = stash push
