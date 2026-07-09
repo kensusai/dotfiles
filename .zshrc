@@ -1,9 +1,8 @@
-# PATH
-export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.13/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.13/libexec/bin:/opt/homebrew/bin:$PATH"
+# Homebrew
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# mise (ランタイム管理: node, python, java など。バージョンは ~/.config/mise/config.toml)
+eval "$(mise activate zsh)"
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -14,8 +13,10 @@ esac
 # pnpm end
 
 # alias
-alias ls='ls -FG'
-alias ll='ls -laFG'
+alias ls='eza --classify'
+alias ll='eza -la --classify --git'
+alias lt='eza --tree --level=2'
+alias cat='bat --paging=never'
 
 alias vi="nvim"
 alias vim="nvim"
@@ -73,7 +74,13 @@ autoload -Uz compinit && compinit
 zinit light zsh-users/zsh-autosuggestions  # 履歴からグレー表示で入力候補を提案 (→で確定)
 zinit light zsh-users/zsh-syntax-highlighting  # コマンドラインの色付け (最後にロードする)
 
-# fzf (Ctrl-R: 履歴のファジー検索, Ctrl-T: ファイル検索)
+# zoxide (訪問履歴からのディレクトリジャンプ: z <キーワード>)
+eval "$(zoxide init zsh)"
+
+# fzf (Ctrl-T: ファイル検索, Alt-C: ディレクトリ移動)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 for _fzf in /opt/homebrew/opt/fzf /usr/local/opt/fzf; do
     if [[ -d $_fzf/shell ]]; then
         source "$_fzf/shell/key-bindings.zsh"
@@ -82,6 +89,9 @@ for _fzf in /opt/homebrew/opt/fzf /usr/local/opt/fzf; do
     fi
 done
 unset _fzf
+
+# atuin (Ctrl-R: 履歴検索。fzfより後にロードしてCtrl-Rを上書きする)
+eval "$(atuin init zsh --disable-up-arrow)"
 
 # prompt
 eval "$(starship init zsh)"
