@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(rm /*)",
+      "Bash(rm -r /*)",
+      "Bash(rm -R /*)",
+      "Bash(rm -f /*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -fr /*)",
+      "Bash(rm -Rf /*)",
+      "Bash(rm -fR /*)",
+      "Bash(rmdir /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -fr ~*)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(git push -f *)",
+      "Bash(git push -f)",
+      "Bash(git push --force *)",
+      "Bash(git push --force)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(diskutil erase*)",
+      "Bash(chmod -R 777 /*)",
+      "Bash(chown -R * /*)"
+    ]
+  },
+  "model": "claude-fable-5[1m]",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/deny_delete_outside_project.py\"",
+            "timeout": 10,
+            "statusMessage": "Checking delete targets"
+          }
+        ]
+      }
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
+}
