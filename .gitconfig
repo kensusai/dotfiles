@@ -7,6 +7,11 @@
 	editor = nvim
 	precomposeunicode = true
 	quotepath = false
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
 [color]
 	ui = auto
 [column]
