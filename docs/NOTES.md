@@ -1,4 +1,30 @@
-# NOTES — 詳細メモ・チートシート
+# NOTES — セットアップ手順・詳細メモ・チートシート
+
+[![CI](https://github.com/kensusai/dotfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/kensusai/dotfiles/actions/workflows/ci.yml)
+
+## セットアップ(新しいマシン)
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+git clone https://github.com/kensusai/dotfiles.git ~/github/dotfiles
+cd ~/github/dotfiles && ./install.sh   # シンボリックリンクを張る (冪等)
+brew bundle --global                   # パッケージ一括インストール
+mise install                           # ランタイム (node / python / java)
+```
+
+## 構成
+
+| パス | 内容 |
+|---|---|
+| `.zshrc` / `.zprofile` | zsh — zinit / starship / mise / fzf / zoxide / atuin |
+| `.gitconfig` | git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など) |
+| `.config/nvim/` | Neovim — init.lua + lazy.nvim |
+| `.config/ghostty/` | Ghostty ターミナル |
+| `.config/mise/` | ランタイムのバージョン定義 |
+| `.tmux.conf` | tmux |
+| `.Brewfile` | Homebrew パッケージ一覧 |
+| `claude/` | Claude Code のグローバル設定 |
+| `.github/workflows/` | CI — shellcheck と macOS 上での install.sh 検証 |
 
 ## install.sh の動作
 
