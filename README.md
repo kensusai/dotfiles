@@ -1,6 +1,9 @@
 # dotfiles
 
+[![CI](https://github.com/kensusai/dotfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/kensusai/dotfiles/actions/workflows/ci.yml)
+
 macOS の開発環境設定一式。シンボリックリンク方式で管理しています。
+(マシンが1台のうちはこの方式で十分という判断です。2台目が増えたら [chezmoi](https://www.chezmoi.io) への移行を検討します)
 
 ## セットアップ(新しいマシン)
 
@@ -38,9 +41,11 @@ atuin import zsh
 | ファイル | 内容 |
 |---|---|
 | `.zshrc` | zsh 設定。プラグイン管理は [zinit](https://github.com/zdharma-continuum/zinit)、プロンプトは [starship](https://starship.rs) |
+| `.zprofile` | ログインシェルの PATH 設定 |
 | `.gitconfig` | git のエイリアスとモダンなデフォルト設定 |
 | `.tmux.conf` | tmux のキーバインド |
-| `.config/nvim/init.vim` | Neovim 設定 |
+| `.config/nvim/init.lua` | Neovim 設定。プラグイン管理は [lazy.nvim](https://github.com/folke/lazy.nvim)(初回起動時に自動インストール) |
+| `.config/ghostty/config` | [Ghostty](https://ghostty.org) ターミナルの設定 |
 | `.config/mise/config.toml` | [mise](https://mise.jdx.dev) で管理するランタイムのバージョン定義 |
 | `.Brewfile` | Homebrew パッケージ一覧(`brew bundle` 用) |
 | `claude/` | [Claude Code](https://claude.com/claude-code) のグローバル設定(公開できるものだけ) |
@@ -89,3 +94,4 @@ atuin import zsh
 - **設定を変えたいとき**: ホーム直下はシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
 - **brew で何か入れたとき**: `brew bundle dump --global --force` で `.Brewfile` に反映して commit する
 - **ランタイムのバージョンを変えたいとき**: `mise use -g node@24` のように実行すると `.config/mise/config.toml` が書き換わるので commit する
+- **CI**: push すると GitHub Actions で shellcheck と、macOS ランナー上での `install.sh` 実行テスト(リンク検証・冪等性)が走る
