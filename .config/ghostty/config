@@ -1,0 +1,29 @@
+# フォント
+font-family = JetBrains Mono
+font-size = 14
+
+# テーマ（ダークテーマ推奨）
+theme = Catppuccin Mocha
+
+# シェル統合（zsh使用時）
+shell-integration = zsh
+
+# ウィンドウの余白
+window-padding-x = 4
+window-padding-y = 4
+
+# Quick Terminal（グローバルホットキー）
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+# ペイン移動（Vim風）
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+l=goto_split:right
+
+# ペイン作成
+keybind = super+d=new_split:right
+keybind = super+shift+d=new_split:down
+
+# ペイン均等化
+keybind = super+ctrl+shift+equal=equalize_splits
