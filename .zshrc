@@ -95,3 +95,4 @@ eval "$(atuin init zsh --disable-up-arrow)"
 
 # prompt
 eval "$(starship init zsh)"
+export PATH="$HOME/development/flutter/bin:$PATH"
