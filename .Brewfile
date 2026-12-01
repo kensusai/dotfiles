@@ -1,3 +1,4 @@
+tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -50,6 +51,13 @@ brew "tmux"
 brew "uv"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Additional completion definitions for zsh
+brew "zsh-completions"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -114,6 +122,7 @@ vscode "njpwerner.autodocstring"
 vscode "octref.vetur"
 vscode "oderwat.indent-rainbow"
 vscode "openai.chatgpt"
+vscode "openai.codex-audio"
 vscode "ravioshankar.scala-gurus"
 vscode "redhat.java"
 vscode "redhat.vscode-yaml"
@@ -142,6 +151,4 @@ vscode "yzane.markdown-pdf"
 vscode "yzhang.markdown-all-in-one"
 npm "@anthropic-ai/claude-code"
 npm "@openai/codex"
-npm "agent-ready"
 npm "corepack"
-npm "pnpm"
