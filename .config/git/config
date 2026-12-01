@@ -2,7 +2,6 @@
 	name = kensusai
 	email = 14960213+kensusai@users.noreply.github.com
 [core]
-	excludesfile = ~/.gitignore_global
 	autocrlf = input
 	editor = nvim
 	precomposeunicode = true

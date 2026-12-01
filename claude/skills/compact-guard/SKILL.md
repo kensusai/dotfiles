@@ -45,7 +45,7 @@ description: オートコンパクティング(コンテキスト圧縮)で消�
 1. **CLAUDE.md**(最重要 — 毎ターン注入されるので劣化しない):
    - 存在するか。プロジェクト概要・**絶対に守る方針**(変えてほしくない設計制約)・詳細ルールの参照先、が書かれているか。
    - **肥大化していないか。** 毎ターンのコンテキストを圧迫するので、詳細規約は `.claude/rules/` へ分割し、CLAUDE.md には参照だけ残すことを提案する。
-2. **発動タイミングの前倒し**: `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=75` が設定されているか(既定より早く、余裕のあるうちに圧縮させる。**早める方向のみ有効**で、遅らせる指定は効かない)。設定は dotfiles 側の `~/github/dotfiles/.zshrc` に書く(ホーム直下は symlink)。
+2. **発動タイミングの前倒し**: `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=75` が設定されているか(既定より早く、余裕のあるうちに圧縮させる。**早める方向のみ有効**で、遅らせる指定は効かない)。設定は dotfiles 側の `~/github/dotfiles/.config/zsh/.zshrc` に書く(`~/.config/zsh/.zshrc` は symlink)。
 3. **重い出力の外部化**: 大きな出力を垂れ流すコマンドはファイルへリダイレクトする運用になっているか(`... > /tmp/result.txt` して必要部分だけ読む)。
 4. **auto memory が有効か**(`CLAUDE_CODE_DISABLE_AUTO_MEMORY` が設定されていないこと)。メモリが溜まって古くなったら `/memory-inventory` で棚卸しする。
 5. 環境設定(env var・dotfiles)の変更は提案して承認を得てから行う。CLAUDE.md / rules への追記は、手書き文書なら内容案を示して合意を取ってから書く。
