@@ -24,7 +24,7 @@ jobs:
           for f in .zshenv .Brewfile \
                    .config/zsh/.zshrc .config/zsh/.zprofile \
                    .config/git/config .config/git/ignore .config/tmux/tmux.conf \
-                   .config/nvim/init.lua .config/mise/config.toml .config/ghostty/config \
+                   .config/nvim/init.lua .config/nvim/lazy-lock.json .config/mise/config.toml .config/ghostty/config \
                    .claude/settings.json .claude/CLAUDE.md; do
             if [ ! -L "$HOME/$f" ]; then
               echo "NG: $HOME/$f is not a symlink"
