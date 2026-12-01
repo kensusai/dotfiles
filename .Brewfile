@@ -1,3 +1,4 @@
+tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -114,6 +115,7 @@ vscode "njpwerner.autodocstring"
 vscode "octref.vetur"
 vscode "oderwat.indent-rainbow"
 vscode "openai.chatgpt"
+vscode "openai.codex-audio"
 vscode "ravioshankar.scala-gurus"
 vscode "redhat.java"
 vscode "redhat.vscode-yaml"
@@ -142,6 +144,4 @@ vscode "yzane.markdown-pdf"
 vscode "yzhang.markdown-all-in-one"
 npm "@anthropic-ai/claude-code"
 npm "@openai/codex"
-npm "agent-ready"
 npm "corepack"
-npm "pnpm"
