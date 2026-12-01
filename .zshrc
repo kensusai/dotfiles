@@ -96,3 +96,6 @@ eval "$(atuin init zsh --disable-up-arrow)"
 # prompt
 eval "$(starship init zsh)"
 export PATH="$HOME/development/flutter/bin:$PATH"
+
+# Claude Code: trigger auto-compaction earlier (only lowering works; default ~80%)
+export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=75
