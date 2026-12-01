@@ -63,6 +63,11 @@ eval "$(atuin init zsh --disable-up-arrow)"
 # prompt
 eval "$(starship init zsh)"
 
+# Machine-local settings and secrets (not tracked in the dotfiles repository)
+if [[ -r "$ZDOTDIR/local.zsh" ]]; then
+    source "$ZDOTDIR/local.zsh"
+fi
+
 # plugins (installed via Homebrew; they wrap ZLE widgets, so load them after everything above)
 # zsh-autosuggestions: suggests from history in gray (accept with right arrow)
 # zsh-syntax-highlighting: colors the command line (must be loaded last)

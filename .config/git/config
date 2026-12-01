@@ -84,3 +84,7 @@
 	sa = stash apply
 	# upstreamが消えたローカルブランチを削除する (squash mergeされたブランチも対象)
 	vacuum = "!git fetch --prune && git branch --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+[include]
+	# Machine-local overrides (e.g. work identity, signing key); not tracked in the dotfiles repository.
+	# Kept last so it wins over everything above. Silently skipped when the file does not exist.
+	path = ~/.config/git/local
