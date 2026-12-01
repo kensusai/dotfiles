@@ -1,9 +1,24 @@
 #!/bin/bash -eu
+#
+# Set up this machine from the dotfiles repository. Safe to run repeatedly.
+#
+#   ./install.sh              link dotfiles, then install Homebrew packages and mise runtimes
+#   ./install.sh --link-only  only (re)create the links
+
+LINK_ONLY=false
+case "${1:-}" in
+    "") ;;
+    --link-only) LINK_ONLY=true ;;
+    *)
+        echo "usage: $0 [--link-only]" >&2
+        exit 2
+        ;;
+esac
 
 cd "$(dirname "$0")"
 DOTFILES_DIR="$(pwd)"
 
-echo "Create dotfile links."
+echo "==> Create dotfile links."
 
 # Files that have to live directly in $HOME. Everything else goes under ~/.config.
 #   .zshenv   : sets ZDOTDIR so the rest of the zsh config is read from ~/.config/zsh
@@ -41,5 +56,36 @@ for dotfile in "${LEGACY_LINKS[@]}"; do
         "$DOTFILES_DIR"/*) rm -v "$dest" ;;
     esac
 done
+
+if "$LINK_ONLY"; then
+    echo "Success (links only)"
+    exit 0
+fi
+
+find_brew() {
+    local candidate
+    for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+        if [[ -x "$candidate" ]]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+if ! BREW="$(find_brew)"; then
+    echo "==> Install Homebrew."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    BREW="$(find_brew)"
+fi
+eval "$("$BREW" shellenv)"
+
+# Install what is missing from ~/.Brewfile. Upgrading is left to an explicit `brew upgrade`.
+echo "==> Install Homebrew packages."
+brew bundle --global --no-upgrade
+
+# Run from $HOME so only the global config (~/.config/mise/config.toml) applies
+echo "==> Install mise runtimes."
+(cd "$HOME" && mise install)
 
 echo "Success"

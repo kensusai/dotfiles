@@ -5,12 +5,12 @@
 ## セットアップ(新しいマシン)
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 git clone https://github.com/kensusai/dotfiles.git ~/github/dotfiles
-cd ~/github/dotfiles && ./install.sh   # シンボリックリンクを張る (冪等)
-brew bundle --global                   # パッケージ一括インストール
-mise install                           # ランタイム (node / python / java)
+cd ~/github/dotfiles && ./install.sh
 ```
+
+`install.sh` がリンク作成 → Homebrew 導入(未導入の場合)→ `brew bundle --global` → `mise install` まで行う。
+(`git` がまだ無い新品の Mac では、最初の `git` 実行時に Command Line Tools のインストールを求められる)
 
 ## 構成
 
@@ -34,6 +34,8 @@ mise install                           # ランタイム (node / python / java)
 - `.config/` 以下は **ファイル単位** でリンクする(`~/.config` は他ツールと共有のため、ディレクトリごと置き換えない)
 - `claude/` 以下は `~/.claude/` にファイル単位でリンクする(`~/.claude` には履歴などの公開できないファイルもあるため、公開してよいものだけを管理)
 - リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
+- リンクのあと、Homebrew が無ければ導入し、`brew bundle --global --no-upgrade`(不足分のインストールのみ。既存パッケージの更新はしない)と `mise install` を実行する
+- `./install.sh --link-only` でリンク作成だけを行う(設定ファイルを追加したときの張り直しや CI 用)
 - 何度実行しても安全(冪等)
 
 ## 使っているツール
