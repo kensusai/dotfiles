@@ -16,8 +16,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      # Packages are skipped: installing the whole Brewfile is too slow for CI
       - name: Run install.sh
-        run: ./install.sh
+        run: ./install.sh --link-only
       - name: Verify symlinks
         run: |
           for f in .zshenv .Brewfile \
@@ -39,4 +40,4 @@ jobs:
           done
           echo "all links OK"
       - name: Run install.sh again (idempotency)
-        run: ./install.sh
+        run: ./install.sh --link-only
