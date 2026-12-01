@@ -5,34 +5,47 @@
 ## セットアップ(新しいマシン)
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 git clone https://github.com/kensusai/dotfiles.git ~/github/dotfiles
-cd ~/github/dotfiles && ./install.sh   # シンボリックリンクを張る (冪等)
-brew bundle --global                   # パッケージ一括インストール
-mise install                           # ランタイム (node / python / java)
+cd ~/github/dotfiles && ./install.sh
 ```
+
+`install.sh` がリンク作成 → Homebrew 導入(未導入の場合)→ `brew bundle --global` → `mise install` まで行う。
+(`git` がまだ無い新品の Mac では、最初の `git` 実行時に Command Line Tools のインストールを求められる)
 
 ## 構成
 
 | パス | 内容 |
 |---|---|
-| `.zshrc` / `.zprofile` | zsh — zinit / starship / mise / fzf / zoxide / atuin |
-| `.gitconfig` | git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など) |
+| `.zshenv` | `ZDOTDIR` を `~/.config/zsh` に向けるだけ(ホーム直下に置く唯一の zsh ファイル) |
+| `.config/zsh/` | zsh — `.zprofile`: PATH、`.zshrc`: 対話シェルの設定 (starship / mise / fzf / zoxide / atuin)。プラグインは Homebrew で入れて `source` するだけ(プラグインマネージャなし) |
+| `.config/git/` | `config`: git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など)、`ignore`: グローバル ignore |
+| `.config/tmux/` | tmux (`tmux.conf`) |
 | `.config/nvim/` | Neovim — init.lua + lazy.nvim |
 | `.config/ghostty/` | Ghostty ターミナル |
 | `.config/mise/` | ランタイムのバージョン定義 |
-| `.tmux.conf` | tmux |
-| `.Brewfile` | Homebrew パッケージ一覧 |
+| `.Brewfile` | Homebrew パッケージ一覧 (`brew bundle --global` が読むためホーム直下) |
 | `claude/` | Claude Code のグローバル設定 |
 | `.github/workflows/` | CI — shellcheck と macOS 上での install.sh 検証 |
 
 ## install.sh の動作
 
-- リポジトリ直下のドットファイル(`.zshrc` など)を `~/` にシンボリックリンクする
+- 設定は XDG 流に `~/.config/` 配下へ集約している。ホーム直下にリンクするのは `.zshenv` と `.Brewfile` だけ
+- 旧レイアウトのリンク(`~/.zshrc` / `~/.gitconfig` / `~/.tmux.conf` など)は、このリポジトリを指すシンボリックリンクの場合のみ削除する
 - `.config/` 以下は **ファイル単位** でリンクする(`~/.config` は他ツールと共有のため、ディレクトリごと置き換えない)
 - `claude/` 以下は `~/.claude/` にファイル単位でリンクする(`~/.claude` には履歴などの公開できないファイルもあるため、公開してよいものだけを管理)
 - リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
+- リンクのあと、Homebrew が無ければ導入し、`brew bundle --global --no-upgrade`(不足分のインストールのみ。既存パッケージの更新はしない)と `mise install` を実行する
+- `./install.sh --link-only` でリンク作成だけを行う(設定ファイルを追加したときの張り直しや CI 用)
 - 何度実行しても安全(冪等)
+
+## マシン固有の設定・秘密情報
+
+リポジトリは公開なので、そのマシンだけの設定や秘密情報は次のファイルに書く。どちらもリポジトリ外の実ファイルで、存在しなければ無視される。
+
+| ファイル | 読み込み元 | 用途の例 |
+|---|---|---|
+| `~/.config/zsh/local.zsh` | `.zshrc` (プラグインの直前) | API トークンなどの環境変数、そのマシン専用の alias や PATH |
+| `~/.config/git/local` | `.config/git/config` 末尾の `[include]` | 仕事用の `user.email`、署名鍵など。最後に読まれるので共通設定を上書きできる |
 
 ## 使っているツール
 
@@ -79,7 +92,7 @@ mise install                           # ランタイム (node / python / java)
 
 ## 日常の運用
 
-- **設定を変えたいとき**: ホーム直下はシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
+- **設定を変えたいとき**: `~/.config` 以下やホーム直下の設定ファイルはシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
 - **brew で何か入れたとき**: `brew bundle dump --global --force` で `.Brewfile` に反映して commit する
 - **ランタイムのバージョンを変えたいとき**: `mise use -g node@24` のように実行すると `.config/mise/config.toml` が書き換わるので commit する
 - **CI**: push すると GitHub Actions で shellcheck と、macOS ランナー上での `install.sh` 実行テスト(リンク検証・冪等性)が走る
