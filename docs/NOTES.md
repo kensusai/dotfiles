@@ -17,7 +17,7 @@ cd ~/github/dotfiles && ./install.sh
 | パス | 内容 |
 |---|---|
 | `.zshenv` | `ZDOTDIR` を `~/.config/zsh` に向けるだけ(ホーム直下に置く唯一の zsh ファイル) |
-| `.config/zsh/` | zsh (`.zshrc` / `.zprofile`) — zinit / starship / mise / fzf / zoxide / atuin |
+| `.config/zsh/` | zsh — `.zprofile`: PATH、`.zshrc`: 対話シェルの設定 (starship / mise / fzf / zoxide / atuin)。プラグインは Homebrew で入れて `source` するだけ(プラグインマネージャなし) |
 | `.config/git/` | `config`: git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など)、`ignore`: グローバル ignore |
 | `.config/tmux/` | tmux (`tmux.conf`) |
 | `.config/nvim/` | Neovim — init.lua + lazy.nvim |

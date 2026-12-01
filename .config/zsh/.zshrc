@@ -1,20 +1,15 @@
+# Drop duplicate entries (keeps PATH clean in nested shells)
+typeset -U path PATH fpath FPATH
+
 # Homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # mise (ランタイム管理: node, python, java など。バージョンは ~/.config/mise/config.toml)
 eval "$(mise activate zsh)"
 
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
 # alias
-alias ls='eza --classify'
-alias ll='eza -la --classify --git'
+alias ls='eza --classify=auto'
+alias ll='eza -la --classify=auto --git'
 alias lt='eza --tree --level=2'
 alias cat='bat --paging=never'
 
@@ -34,8 +29,7 @@ setopt pushd_ignore_dups  # 上記で、重複は削除
 setopt auto_cd  # 一致するディレクトリに cdなしで移動できる
 
 setopt hist_ignore_dups  # 直前と同じコマンドは履歴に追加しない
-setopt share_history  # 他のzshで履歴を共有する
-setopt inc_append_history  # 即座に履歴を保存する
+setopt share_history  # 他のzshで履歴を共有する (即時保存も含む)
 
 # history
 export HISTFILE=~/.zsh_history  # 履歴をメモリだけでなく、ファイルにも保存する
@@ -43,36 +37,9 @@ export HISTSIZE=10000  # メモリに保存する履歴サイズ
 export SAVEHIST=10000  # ファイルに保存する履歴サイズ
 
 
-### Added by Zinit's installer
-if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
-    print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
-    command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
-    command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
-        print -P "%F{33} %F{34}Installation successful.%f%b" || \
-        print -P "%F{160} The clone has failed.%f%b"
-fi
-
-source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
-autoload -Uz _zinit
-(( ${+_comps} )) && _comps[zinit]=_zinit
-
-# Load a few important annexes, without Turbo
-# (this is currently required for annexes)
-zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
-    zdharma-continuum/zinit-annex-rust
-
-### End of Zinit's installer chunk
-
-# plugins
-zinit light zsh-users/zsh-completions  # 補完定義の追加
-
+# completion (zsh-completions adds extra definitions; installed via Homebrew)
+fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
 autoload -Uz compinit && compinit
-
-zinit light zsh-users/zsh-autosuggestions  # 履歴からグレー表示で入力候補を提案 (→で確定)
-zinit light zsh-users/zsh-syntax-highlighting  # コマンドラインの色付け (最後にロードする)
 
 # zoxide (訪問履歴からのディレクトリジャンプ: z <キーワード>)
 eval "$(zoxide init zsh)"
@@ -95,7 +62,16 @@ eval "$(atuin init zsh --disable-up-arrow)"
 
 # prompt
 eval "$(starship init zsh)"
-export PATH="$HOME/development/flutter/bin:$PATH"
+
+# plugins (installed via Homebrew; they wrap ZLE widgets, so load them after everything above)
+# zsh-autosuggestions: suggests from history in gray (accept with right arrow)
+# zsh-syntax-highlighting: colors the command line (must be loaded last)
+for _plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    if [[ -r "$HOMEBREW_PREFIX/share/$_plugin/$_plugin.zsh" ]]; then
+        source "$HOMEBREW_PREFIX/share/$_plugin/$_plugin.zsh"
+    fi
+done
+unset _plugin
 
 # Claude Code: trigger auto-compaction earlier (only lowering works; default ~80%)
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=75

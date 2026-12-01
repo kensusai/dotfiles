@@ -84,6 +84,10 @@ eval "$("$BREW" shellenv)"
 echo "==> Install Homebrew packages."
 brew bundle --global --no-upgrade
 
+# zsh's compinit refuses completion directories whose parent is group-writable,
+# which would make it prompt on every shell start once zsh-completions is in fpath
+chmod go-w "$HOMEBREW_PREFIX/share"
+
 # Run from $HOME so only the global config (~/.config/mise/config.toml) applies
 echo "==> Install mise runtimes."
 (cd "$HOME" && mise install)
