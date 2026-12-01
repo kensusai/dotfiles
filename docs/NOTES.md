@@ -16,19 +16,21 @@ mise install                           # ランタイム (node / python / java)
 
 | パス | 内容 |
 |---|---|
-| `.zshrc` / `.zprofile` | zsh — zinit / starship / mise / fzf / zoxide / atuin |
-| `.gitconfig` | git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など) |
+| `.zshenv` | `ZDOTDIR` を `~/.config/zsh` に向けるだけ(ホーム直下に置く唯一の zsh ファイル) |
+| `.config/zsh/` | zsh (`.zshrc` / `.zprofile`) — zinit / starship / mise / fzf / zoxide / atuin |
+| `.config/git/` | `config`: git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など)、`ignore`: グローバル ignore |
+| `.config/tmux/` | tmux (`tmux.conf`) |
 | `.config/nvim/` | Neovim — init.lua + lazy.nvim |
 | `.config/ghostty/` | Ghostty ターミナル |
 | `.config/mise/` | ランタイムのバージョン定義 |
-| `.tmux.conf` | tmux |
-| `.Brewfile` | Homebrew パッケージ一覧 |
+| `.Brewfile` | Homebrew パッケージ一覧 (`brew bundle --global` が読むためホーム直下) |
 | `claude/` | Claude Code のグローバル設定 |
 | `.github/workflows/` | CI — shellcheck と macOS 上での install.sh 検証 |
 
 ## install.sh の動作
 
-- リポジトリ直下のドットファイル(`.zshrc` など)を `~/` にシンボリックリンクする
+- 設定は XDG 流に `~/.config/` 配下へ集約している。ホーム直下にリンクするのは `.zshenv` と `.Brewfile` だけ
+- 旧レイアウトのリンク(`~/.zshrc` / `~/.gitconfig` / `~/.tmux.conf` など)は、このリポジトリを指すシンボリックリンクの場合のみ削除する
 - `.config/` 以下は **ファイル単位** でリンクする(`~/.config` は他ツールと共有のため、ディレクトリごと置き換えない)
 - `claude/` 以下は `~/.claude/` にファイル単位でリンクする(`~/.claude` には履歴などの公開できないファイルもあるため、公開してよいものだけを管理)
 - リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
@@ -79,7 +81,7 @@ mise install                           # ランタイム (node / python / java)
 
 ## 日常の運用
 
-- **設定を変えたいとき**: ホーム直下はシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
+- **設定を変えたいとき**: `~/.config` 以下やホーム直下の設定ファイルはシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
 - **brew で何か入れたとき**: `brew bundle dump --global --force` で `.Brewfile` に反映して commit する
 - **ランタイムのバージョンを変えたいとき**: `mise use -g node@24` のように実行すると `.config/mise/config.toml` が書き換わるので commit する
 - **CI**: push すると GitHub Actions で shellcheck と、macOS ランナー上での `install.sh` 実行テスト(リンク検証・冪等性)が走る
