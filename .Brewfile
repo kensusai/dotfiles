@@ -53,3 +53,5 @@ brew "zsh-syntax-highlighting"
 cask "font-jetbrains-mono"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin"
