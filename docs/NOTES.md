@@ -36,6 +36,7 @@ cd ~/github/dotfiles && ./install.sh
 - リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
 - リンクのあと、Homebrew が無ければ導入し、`brew bundle --global --no-upgrade`(不足分のインストールのみ。既存パッケージの更新はしない)と `mise install`、グローバル npm パッケージ(`NPM_GLOBALS`)のインストールを実行する
 - `./install.sh --link-only` でリンク作成だけを行う(設定ファイルを追加したときの張り直しや CI 用)
+- `~/.serena/serena_config.yml` があれば、Serena のダッシュボード(`web_dashboard` / `web_dashboard_open_on_launch`)を `false` にする。起動のたびにブラウザのタブが開くのを止めるため。このファイルは秘密の値を含み Serena 自身が書き換えるのでリポジトリには入れず、2つのキーだけをその場で書き換える。ファイルは Serena の初回起動で作られるため、新しいマシンでは Serena を一度起動したあとに `./install.sh --link-only` を再実行する
 - 何度実行しても安全(冪等)
 
 ## マシン固有の設定・秘密情報
