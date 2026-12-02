@@ -57,6 +57,16 @@ for dotfile in "${LEGACY_LINKS[@]}"; do
     esac
 done
 
+# Serena (MCP server) opens its dashboard in a browser tab every time it starts, which piles up
+# tabs across Claude Code sessions. Its config holds a secret and is rewritten by Serena itself,
+# so it is not kept in this repository; only these two keys are switched off in place.
+# The file appears after Serena's first run, so rerun this script once on a new machine.
+SERENA_CONFIG="$HOME/.serena/serena_config.yml"
+if [[ -f "$SERENA_CONFIG" ]]; then
+    echo "==> Disable the Serena dashboard."
+    sed -i '' -E 's/^(web_dashboard|web_dashboard_open_on_launch): true$/\1: false/' "$SERENA_CONFIG"
+fi
+
 if "$LINK_ONLY"; then
     echo "Success (links only)"
     exit 0
