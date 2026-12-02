@@ -92,4 +92,16 @@ chmod go-w "$HOMEBREW_PREFIX/share"
 echo "==> Install mise runtimes."
 (cd "$HOME" && mise install)
 
+# Global npm CLIs belong to the mise-managed node. They are not in the Brewfile because
+# `brew bundle` would install Homebrew's own node just to run npm.
+NPM_GLOBALS=(@anthropic-ai/claude-code @openai/codex)
+echo "==> Install global npm packages."
+for package in "${NPM_GLOBALS[@]}"; do
+    if (cd "$HOME" && mise exec -- npm ls -g "$package" >/dev/null 2>&1); then
+        echo "Using $package"
+    else
+        (cd "$HOME" && mise exec -- npm install -g "$package")
+    fi
+done
+
 echo "Success"
