@@ -9,7 +9,7 @@ git clone https://github.com/kensusai/dotfiles.git ~/github/dotfiles
 cd ~/github/dotfiles && ./install.sh
 ```
 
-`install.sh` がリンク作成 → Homebrew 導入(未導入の場合)→ `brew bundle --global` → `mise install` まで行う。
+`install.sh` がリンク作成 → Homebrew 導入(未導入の場合)→ `brew bundle --global` → `mise install` → グローバル npm パッケージの導入まで行う。
 (`git` がまだ無い新品の Mac では、最初の `git` 実行時に Command Line Tools のインストールを求められる)
 
 ## 構成
@@ -20,7 +20,7 @@ cd ~/github/dotfiles && ./install.sh
 | `.config/zsh/` | zsh — `.zprofile`: PATH、`.zshrc`: 対話シェルの設定 (starship / mise / fzf / zoxide / atuin)。プラグインは Homebrew で入れて `source` するだけ(プラグインマネージャなし) |
 | `.config/git/` | `config`: git エイリアスとデフォルト設定 (delta / rerere / zdiff3 など)、`ignore`: グローバル ignore |
 | `.config/tmux/` | tmux (`tmux.conf`) |
-| `.config/nvim/` | Neovim — init.lua + lazy.nvim |
+| `.config/nvim/` | Neovim — init.lua + lazy.nvim。`lazy-lock.json` でプラグインのバージョンを固定 |
 | `.config/ghostty/` | Ghostty ターミナル |
 | `.config/mise/` | ランタイムのバージョン定義 |
 | `.Brewfile` | Homebrew パッケージ一覧 (`brew bundle --global` が読むためホーム直下) |
@@ -34,7 +34,7 @@ cd ~/github/dotfiles && ./install.sh
 - `.config/` 以下は **ファイル単位** でリンクする(`~/.config` は他ツールと共有のため、ディレクトリごと置き換えない)
 - `claude/` 以下は `~/.claude/` にファイル単位でリンクする(`~/.claude` には履歴などの公開できないファイルもあるため、公開してよいものだけを管理)
 - リンク先に実ディレクトリがある場合はスキップする(誤って中にリンクを作らないため)
-- リンクのあと、Homebrew が無ければ導入し、`brew bundle --global --no-upgrade`(不足分のインストールのみ。既存パッケージの更新はしない)と `mise install` を実行する
+- リンクのあと、Homebrew が無ければ導入し、`brew bundle --global --no-upgrade`(不足分のインストールのみ。既存パッケージの更新はしない)と `mise install`、グローバル npm パッケージ(`NPM_GLOBALS`)のインストールを実行する
 - `./install.sh --link-only` でリンク作成だけを行う(設定ファイルを追加したときの張り直しや CI 用)
 - 何度実行しても安全(冪等)
 
@@ -93,7 +93,8 @@ cd ~/github/dotfiles && ./install.sh
 ## 日常の運用
 
 - **設定を変えたいとき**: `~/.config` 以下やホーム直下の設定ファイルはシンボリックリンクなので、このリポジトリのファイルを直接編集して commit する
-- **brew で何か入れたとき**: `brew bundle dump --global --force` で `.Brewfile` に反映して commit する
+- **brew で何か入れたとき**: `brew bundle dump --global --force --no-vscode --no-npm` で `.Brewfile` に反映して commit する(`.zshrc` で同じ意味の環境変数も設定済みなので、対話シェルでは `--no-*` を省略できる)。VS Code 拡張は Settings Sync に任せ、Brewfile には入れない
+- **グローバル npm パッケージを足したいとき**: mise の node に `npm install -g` し、`install.sh` の `NPM_GLOBALS` に追記する(Homebrew の node は入れない)
 - **ランタイムのバージョンを変えたいとき**: `mise use -g node@24` のように実行すると `.config/mise/config.toml` が書き換わるので commit する
 - **CI**: push すると GitHub Actions で shellcheck と、macOS ランナー上での `install.sh` 実行テスト(リンク検証・冪等性)が走る
 

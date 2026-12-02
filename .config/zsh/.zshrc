@@ -4,6 +4,11 @@ typeset -U path PATH fpath FPATH
 # Homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Keep `brew bundle dump` to Homebrew packages only:
+# VS Code extensions are left to Settings Sync, npm globals are installed by install.sh
+export HOMEBREW_BUNDLE_DUMP_NO_VSCODE=1
+export HOMEBREW_BUNDLE_DUMP_NO_NPM=1
+
 # mise (ランタイム管理: node, python, java など。バージョンは ~/.config/mise/config.toml)
 eval "$(mise activate zsh)"
 
