@@ -1,0 +1,15 @@
+#!/bin/sh
+# Run the local agent-ready checkout with whichever Node is active.
+#
+# `npm link` puts a command inside one Node installation, so it disappears when
+# Node is upgraded and is missing in repositories that pin another Node. This
+# wrapper lives on PATH instead and only needs a built checkout.
+#
+# After changing agent-ready's source, rebuild it: npm run build
+
+cli="$HOME/github/agent-ready/dist/cli/index.js"
+if [ ! -f "$cli" ]; then
+    echo "agent-ready: $cli is missing — run 'npm install && npm run build' in $HOME/github/agent-ready" >&2
+    exit 127
+fi
+exec node "$cli" "$@"

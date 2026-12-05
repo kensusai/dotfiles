@@ -39,6 +39,12 @@ find .config -type f | while read -r file; do
     ln -snfv "$DOTFILES_DIR/$file" "$HOME/$file"
 done
 
+# Personal commands. ~/.local/bin also holds binaries other installers put there, so link file by file
+find .local/bin -type f | while read -r file; do
+    mkdir -p "$HOME/$(dirname "$file")"
+    ln -snfv "$DOTFILES_DIR/$file" "$HOME/$file"
+done
+
 # Claude Code global settings
 # (~/.claude also holds private files such as history, so only the public parts live in claude/)
 find claude -type f | while read -r file; do
