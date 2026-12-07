@@ -1,3 +1,4 @@
+tap "anthropics/tap"
 tap "xcodesorg/made", trusted: { formulae: ["xcodes"] }
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
@@ -49,6 +50,8 @@ brew "zsh-autosuggestions"
 brew "zsh-completions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# CLI for the Claude Platform
+cask "anthropics/tap/ant", trusted: true
 # Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # Terminal emulator that uses platform-native UI and GPU acceleration
