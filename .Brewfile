@@ -56,5 +56,7 @@ cask "anthropics/tap/ant", trusted: true
 cask "font-jetbrains-mono"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # JDK from the Eclipse Foundation (Adoptium)
 cask "temurin"
