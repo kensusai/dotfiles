@@ -78,6 +78,11 @@ if "$LINK_ONLY"; then
     exit 0
 fi
 
+# macOS turns a double space into ". " by default, which gets in the way when typing.
+# Running apps pick the change up after they are restarted.
+echo "==> Disable the double-space period shortcut."
+defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
+
 find_brew() {
     local candidate
     for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew; do
