@@ -115,15 +115,17 @@ echo "==> Install mise runtimes."
 
 # Global npm CLIs belong to the mise-managed node. They are not in the Brewfile because
 # `brew bundle` would install Homebrew's own node just to run npm.
-# npm@11 replaces the npm 10 bundled with node 22, which crashes while resolving some
-# peer dependency trees.
-NPM_GLOBALS=(npm@11 @anthropic-ai/claude-code @openai/codex)
+# npm@12 replaces the npm 11 bundled with node 24, to stay on the current npm major.
+NPM_GLOBALS=(npm@12 @anthropic-ai/claude-code @openai/codex)
+# npm 12 skips install scripts by default, and claude-code downloads its native binary
+# in one, so without this `claude` fails with "native binary not installed".
+NPM_ALLOW_SCRIPTS=@anthropic-ai/claude-code
 echo "==> Install global npm packages."
 for package in "${NPM_GLOBALS[@]}"; do
     if (cd "$HOME" && mise exec -- npm ls -g "$package" >/dev/null 2>&1); then
         echo "Using $package"
     else
-        (cd "$HOME" && mise exec -- npm install -g "$package")
+        (cd "$HOME" && mise exec -- npm install -g --allow-scripts="$NPM_ALLOW_SCRIPTS" "$package")
     fi
 done
 
