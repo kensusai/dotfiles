@@ -58,5 +58,3 @@ cask "font-jetbrains-mono"
 cask "ghostty"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
-# JDK from the Eclipse Foundation (Adoptium)
-cask "temurin"
